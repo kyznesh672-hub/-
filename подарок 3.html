@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>За моими глазами</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Caveat:wght@500;600;700&family=Comfortaa:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500&family=Marck+Script&family=Pacifico&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%; height: 100%; min-height: 100dvh;
+      overflow: hidden; background: #0d0d0f; color: #fff;
+      -webkit-text-size-adjust: 100%;
+    }
+    .apple-emoji { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; font-style: normal; }
+
+    .rotate-hint {
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+      z-index: 2600; display: none; align-items: center; gap: 10px;
+      background: rgba(16,16,22,0.82); border: 1px solid rgba(255,255,255,0.25);
+      color: #f6f2f5; padding: 8px 14px; border-radius: 999px;
+      font-family: 'Manrope', sans-serif; font-size: 0.74rem; white-space: nowrap;
+    }
+    .rotate-hint button { background: none; border: none; color: #ffb3d4; font-size: 0.85rem; cursor: pointer; }
+    @media (max-width: 768px) and (orientation: portrait) { .rotate-hint:not(.dismissed) { display: inline-flex; } }
+
+    .presentation { position: relative; width: 100%; height: 100%; min-height: 100dvh; }
+    .slide {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      background-color: #0d0d0f;
+      opacity: 0; pointer-events: none; visibility: hidden;
+      transform: translate3d(100%, 0, 0);
+      transition: transform 0.7s cubic-bezier(0.22,1,0.36,1), opacity 0.6s ease, visibility 0s linear 0.7s;
+      display: flex; align-items: center; overflow: hidden; z-index: 1;
+      -webkit-backface-visibility: hidden; backface-visibility: hidden;
+    }
+    .slide.prev { transform: translate3d(-100%, 0, 0); opacity: 0; z-index: 1; }
+    .slide.active {
+      opacity: 1; pointer-events: auto; visibility: visible;
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.7s cubic-bezier(0.22,1,0.36,1), opacity 0.6s ease, visibility 0s;
+      z-index: 2;
+    }
+
+    .bg-image {
+      position: absolute; inset: 0;
+      background-size: cover; background-position: center; background-repeat: no-repeat;
+      z-index: 1; will-change: transform; transform: translateZ(0);
+    }
+    .overlay { position: absolute; inset: 0; z-index: 2; }
+    .content { position: relative; z-index: 3; }
+
+    /* Слайды 1-8 */
+    .slide-1 { font-family: 'Playfair Display', Georgia, serif; }
+    .slide-1 .bg-image { background-image: url('https://i.ibb.co/qYpW4C91/IMG-20261218-050319.jpg'); background-position: center 20%; }
+    .slide-1 .overlay { background: linear-gradient(90deg, rgba(10,10,14,0.84) 0%, rgba(10,10,14,0.48) 55%, rgba(10,10,14,0.16) 100%); }
+    .slide-1 .content { max-width: 580px; padding: 0 8vw; }
+    .slide-1 .text-line { font-size: clamp(1.85rem, 3.5vw, 2.95rem); line-height: 1.32; color: #f8f5f0; }
+    .slide-1 .accent { font-family: 'Bad Script', cursive; color: #ffe3cc; }
+
+    .slide-2 { font-family: 'Lora', Georgia, serif; }
+    .slide-2 .bg-image { background-image: url('https://i.ibb.co/7JmH6V5x/IMG-20261222-123347.jpg'); background-position: center 22%; }
+    .slide-2 .overlay { background: linear-gradient(90deg, rgba(10,10,14,0.82) 0%, rgba(10,10,14,0.48) 58%, rgba(10,10,14,0.18) 100%); }
+    .slide-2 .content { max-width: 680px; padding: 0 8vw; }
+    .slide-2 .main-text { font-size: clamp(1.75rem, 3.2vw, 2.75rem); font-style: italic; line-height: 1.36; }
+    .slide-2 .sub-text { margin-top: 18px; font-family: 'Manrope', sans-serif; font-size: 1rem; color: rgba(248,244,239,0.75); }
+
+    .slide-3 { font-family: 'Caveat', cursive; }
+    .slide-3 .bg-image { background-image: url('https://i.ibb.co/7NWYP0Hf/IMG-20261223-011915-032.jpg'); background-position: center 22%; }
+    .slide-3 .overlay { background: linear-gradient(90deg, rgba(16,9,14,0.84) 0%, rgba(26,12,20,0.5) 60%, rgba(20,10,16,0.2) 100%); }
+    .slide-3 .content { max-width: 720px; padding: 0 8vw; }
+    .slide-3 .love-text { font-size: clamp(2.05rem, 3.9vw, 3.35rem); line-height: 1.24; color: #fff3f6; }
+
+    .slide-4 { font-family: 'Marck Script', cursive; }
+    .slide-4 .bg-image { background-image: url('https://i.ibb.co/Mx6RX5dt/IMG-20261224-130329.jpg'); }
+    .slide-4 .overlay { background: linear-gradient(90deg, rgba(18,8,16,0.86) 0%, rgba(28,11,22,0.54) 60%, rgba(22,9,18,0.22) 100%); }
+    .slide-4 .content { max-width: 740px; padding: 0 8vw; }
+    .slide-4 .train-text { font-size: clamp(1.9rem, 3.6vw, 3.05rem); line-height: 1.38; color: #fff2f5; }
+
+    .slide-5 { font-family: 'Pacifico', cursive; }
+    .slide-5 .bg-image { background-image: url('https://i.ibb.co/HcsMfY0/IMG-20261224-131838.jpg'); background-position: center 22%; }
+    .slide-5 .overlay { background: linear-gradient(90deg, rgba(22,7,16,0.88) 0%, rgba(34,10,24,0.58) 64%, rgba(24,8,18,0.26) 100%); }
+    .slide-5 .content { max-width: 820px; padding: 0 8vw; }
+    .slide-5 .final-text { font-size: clamp(1.32rem, 2.35vw, 2.05rem); line-height: 1.85; color: #fff6f9; }
+    .hot-pink { color: #ff4fa3; }
+
+    .slide-6 { font-family: 'Comfortaa', sans-serif; }
+    .slide-6 .bg-image { background-image: url('https://i.ibb.co/BKFq67rS/IMG-20261224-132909.jpg'); background-position: center 15%; }
+    .slide-6 .overlay { background: linear-gradient(90deg, rgba(10,10,16,0.82) 0%, rgba(16,12,20,0.46) 60%, rgba(10,10,16,0.16) 100%); }
+    .slide-6 .content { max-width: 720px; padding: 0 8vw; }
+    .slide-6 .dream-text { font-size: clamp(1.38rem, 2.5vw, 2.15rem); line-height: 1.62; color: #f7f4f8; }
+
+    .slide-7 { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .slide-7 .bg-image { background-image: url('https://i.ibb.co/yn8kkD8q/IMG-20261224-171625.jpg'); background-position: 62% 36%; }
+    .slide-7 .overlay { background: linear-gradient(90deg, rgba(12,11,16,0.84) 0%, rgba(18,15,24,0.46) 60%, rgba(12,11,16,0.2) 100%); }
+    .slide-7 .content { max-width: 740px; padding: 0 8vw; }
+    .slide-7 .farewell-text { font-size: clamp(1.7rem, 3.1vw, 2.7rem); font-style: italic; line-height: 1.44; color: #fff5f2; }
+
+    .slide-8 { font-family: 'Cormorant Garamond', Georgia, serif; justify-content: flex-end; }
+    .slide-8 .bg-image { background-image: url('https://i.ibb.co/KjG0Y1n7/IMG-20261224-171538-651.jpg'); background-position: center 35%; }
+    .slide-8 .overlay { background: linear-gradient(270deg, rgba(10,10,14,0.88) 0%, rgba(12,11,16,0.64) 54%, rgba(8,8,12,0.24) 100%); }
+    .slide-8 .content { max-width: 720px; padding: 0 7vw; text-align: right; }
+    .slide-8 .self-text { font-size: clamp(1.8rem, 3.2vw, 2.8rem); line-height: 1.45; color: #f7f3f0; }
+
+    /* Слайды 9-11 с новыми фото */
+    .slide-9 { font-family: 'Cormorant Garamond', Georgia, serif; justify-content: center; }
+    .slide-9 .bg-image { background-image: url('https://i.ibb.co/VppdYfvv/IMG-20261227-142030-347.jpg'); }
+    .slide-9 .overlay { background: radial-gradient(circle at 50% 50%, rgba(20,12,22,0.45), rgba(10,8,14,0.84) 78%); }
+    .slide-9 .content { max-width: 740px; padding: 0 8vw 64px; text-align: center; }
+    .slide-9 .no-grudge-text { font-size: clamp(1.75rem, 3.2vw, 2.75rem); font-style: italic; line-height: 1.45; color: #fff4f8; }
+
+    .slide-10 { font-family: 'Lora', Georgia, serif; }
+    .slide-10 .bg-image { background-image: url('https://i.ibb.co/4Z6hjjBT/IMG-20261226-091727-545.jpg'); background-position: center 25%; }
+    .slide-10 .overlay { background: linear-gradient(180deg, rgba(12,10,16,0.46) 0%, rgba(16,10,20,0.84) 100%); }
+    .slide-10 .content { max-width: 760px; padding: 0 8vw; }
+    .slide-10 .ny-text { font-size: clamp(1.55rem, 2.9vw, 2.45rem); font-style: italic; line-height: 1.5; color: #fff5f8; }
+
+    .slide-11 { font-family: 'Bad Script', cursive; justify-content: center; }
+    .slide-11 .bg-image { background-image: url('https://i.ibb.co/VW4xzd2b/Screenshot-2026-12-25-22-35-23-894-com-zhiliaoapp-musically-edit.jpg'); }
+    .slide-11 .overlay { background: radial-gradient(circle at 50% 50%, rgba(255,79,163,0.18), rgba(10,8,14,0.84) 75%); }
+    .slide-11 .content { max-width: 700px; padding: 0 8vw; text-align: center; }
+    .slide-11 .end-text { font-size: clamp(1.8rem, 3.3vw, 2.8rem); line-height: 1.55; color: #fff4f8; }
+
+    @media (max-width: 768px) {
+      .slide-7 { align-items: flex-end; }
+      .slide-7 .overlay { background: linear-gradient(180deg, rgba(10,10,14,0.12) 0%, rgba(10,10,14,0.28) 54%, rgba(10,10,14,0.9) 100%); }
+      .slide-7 .content { padding: 0 7vw 112px; max-width: 100%; }
+      .slide-7 .farewell-text { font-size: 1.52rem; line-height: 1.38; }
+
+      .slide-8 .bg-image { background-position: center 30%; }
+      .slide-8 .overlay { background: linear-gradient(90deg, rgba(10,10,14,0.16) 0%, rgba(10,10,14,0.72) 45%, rgba(10,10,14,0.92) 100%); }
+      .slide-8 .content { padding: 0 6vw 112px 16vw; max-width: 100%; }
+
+      .slide-10 { align-items: flex-end; }
+      .slide-10 .content { padding: 0 7vw 114px; max-width: 100%; }
+    }
+
+    .nav-controls {
+      position: fixed; bottom: max(18px, env(safe-area-inset-bottom));
+      left: 6vw; right: 6vw; display: flex; justify-content: space-between; align-items: center;
+      z-index: 2500; font-family: 'Manrope', sans-serif;
+    }
+    .slide-counter { font-size: 0.82rem; letter-spacing: 0.2em; background: rgba(15,15,20,0.8); padding: 8px 14px; border-radius: 999px; }
+    .nav-buttons { display: flex; gap: 10px; }
+    .nav-btn {
+      background: rgba(20,20,28,0.92); border: 1px solid rgba(255,255,255,0.4);
+      color: #fff; padding: 12px 20px; border-radius: 999px; font-size: 0.88rem; cursor: pointer;
+    }
+    .nav-btn:disabled { opacity: 0.35; cursor: default; }
+  </style>
+</head>
+<body>
+  <div class="rotate-hint" id="rotateHint">
+    <span>↻ Лучше смотреть горизонтально</span>
+    <button type="button" id="dismissRotate">✕</button>
+  </div>
+
+  <main class="presentation" id="presentation">
+    <section class="slide slide-1 active"><div class="bg-image"></div><div class="overlay"></div><div class="content"><p class="text-line">Привет, <span class="accent">Аделина</span> ♥,<br>я тут хотел показать,<br>что скрывалось за моими глазами.</p></div></section>
+    <section class="slide slide-2"><div class="bg-image"></div><div class="overlay"></div><div class="content"><p class="main-text">Я хотел чтобы мы были вместе я думал ты тоже этого хочешь</p><p class="sub-text">но я понял что это был рофл</p></div></section>
+    <section class="slide slide-3"><div class="bg-image"></div><div class="overlay"></div><div class="content"><p class="love-text">если честно, ты очень красивая, ну я думаю ты уже поняла что ты мне нравишься, и я уже заебался это скрывать</p></div></section>
+    <section class="slide slide-4"><div class="bg-image"></div><div class="overlay"></div><div class="content"><p class="train-text">Я катал потому что все время когда с тобой общался я летал в облаках было очень много эмоций и я не знал куда их девать поэтому катался на электричках</p></div></section>
+    <section class="slide slide-5"><div class="bg-image"></div><div class="overlay"></div><div class="content"><p class="final-text">я очень сильно извиняюсь если как то обидел тебя за всю дружбу, <span class="hot-pink">ты очень красивая и прикольная девочка, у меня слов даже нету описать насколько ты красивая, спасибо тебе за дружбу</span></p></div></section>
+    <section class="slide slide-6"><div class="bg-image"></div><div class="overlay"></div><div class="content"><p class="dream-text">Я вспоминал каждый день с тобой оно само я не знаю как оно просто само</p></div></section>
+    <section class="slide slide-7"><div class="bg-image"></div><div class="overlay"></div><div class="content"><p class="farewell-text">Аделина, Я надеюсь мы останемся друзьями даже если не взаимно или что то другое потому что ты просто идеальная подруга)</p></div></section>
+    <section class="slide slide-8"><div class="bg-image"></div><div class="overlay"></div><div class="content"><p class="self-text">Аделина это не иза тебя я катаю, это я такой</p></div></section>
+    <section class="slide slide-9"><div class="bg-image"></div><div class="overlay"></div><div class="content"><p class="no-grudge-text">Аделина Я на тебя зла не держу, и ты пойми меня пожалуйста</p></div></section>
+    <section class="slide slide-10"><div class="bg-image"></div><div class="overlay"></div><div class="content"><p class="ny-text">Аделина поздравляю тебя с новым годом, желаю быть такой же красивой как сейчас, щастя, денег и штаны найти<span class="apple-emoji">❤️</span>, надеюсь мы останемся друзьями</p></div></section>
+    <section class="slide slide-11"><div class="bg-image"></div><div class="overlay"></div><div class="content"><p class="end-text">Спасибо, что досмотрела до конца <span class="apple-emoji">❤️</span></p></div></section>
+  </main>
+
+  <div class="nav-controls">
+    <div class="slide-counter" id="counter">01 / 11</div>
+    <div class="nav-buttons">
+      <button class="nav-btn" id="prevBtn" type="button" disabled>← Назад</button>
+      <button class="nav-btn" id="nextBtn" type="button">Далее →</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const counter = document.getElementById('counter');
+      const rotateHint = document.getElementById('rotateHint');
+      const dismissRotate = document.getElementById('dismissRotate');
+      let current = 0;
+
+      dismissRotate.addEventListener('click', (e) => { e.stopPropagation(); rotateHint.classList.add('dismissed'); });
+
+      function render() {
+        slides.forEach((s, i) => {
+          s.classList.remove('active', 'prev');
+          if (i === current) s.classList.add('active');
+          else if (i < current) s.classList.add('prev');
+        });
+        counter.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+        prevBtn.disabled = current === 0;
+        nextBtn.disabled = current === slides.length - 1;
+      }
+
+      function next() { if (current < slides.length - 1) { current++; render(); } }
+      function prev() { if (current > 0) { current--; render(); } }
+
+      prevBtn.addEventListener('click', (e) => { e.stopPropagation(); prev(); });
+      nextBtn.addEventListener('click', (e) => { e.stopPropagation(); next(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === ' ') next(); if (e.key === 'ArrowLeft') prev(); });
+
+      let sx = 0;
+      const pres = document.getElementById('presentation');
+      pres.addEventListener('touchstart', (e) => { sx = e.changedTouches[0].screenX; }, { passive: true });
+      pres.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].screenX - sx;
+        if (Math.abs(dx) > 45) { dx < 0 ? next() : prev(); }
+      }, { passive: true });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
